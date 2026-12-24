@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريب قَيْظ: أسئلة الحكام</title>
+<meta name="claude:search" content="صفحة تدريب بالعربي على أسئلة الحكام لمشروع طلابي عن الحر ومعدات السلامة في المصانع. بطاقة سؤال، تفكرين في الجواب، ثم تكشفين الجواب النموذجي وتحددين إذا عرفتيه، والأسئلة اللي ما عرفتيها ترجع لك. تصميم بسيط بألوان الحرارة.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e9,#17120f);--card:light-dark(#fffdf9,#221b17);--ink:light-dark(#1f1a17,#f3ece4);--mute:light-dark(#6b625b,#b8ada3);--line:light-dark(#e3d9cc,#3a2f28);--heat:#d9480f;--ok:light-dark(#2b7a4b,#6cc08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:"Readex Pro",sans-serif;color:var(--heat);font-size:40px;line-height:1.1;margin:0}
+.sub{margin:4px 0 16px;color:var(--mute)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.bar b{display:block;height:100%;background:var(--heat);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:340px;display:flex;flex-direction:column;gap:14px}
+.tag{font-size:13px;color:var(--heat);font-weight:700}
+.q{font-family:"Readex Pro",sans-serif;font-size:26px;line-height:1.35;margin:0}
+textarea{width:100%;min-height:90px;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ans{display:none;border-top:1px solid var(--line);padding-top:12px}
+.ans.show{display:block}
+.ans p{margin:0 0 8px;font-weight:500}
+.ans ul{margin:0;padding-inline-start:20px;color:var(--mute);font-size:15px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;flex:1}
+.pri{background:var(--heat);color:#fff}
+.okb{background:var(--ok);color:#fff}
+.sec{background:var(--line);color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--heat);outline-offset:2px}
+.done{text-align:center}
+.done .big{font-family:"Readex Pro",sans-serif;font-size:64px;color:var(--heat);line-height:1}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>تدريب قَيْظ</h1>
+<p class="sub">جاوبي بصوتك أو اكتبي، بعدين اكشفي الجواب وقولي إذا عرفتيه. اللي ما عرفتيه يرجع لك آخر شي.</p>
+<div class="bar"><b id="prog"></b></div>
+<div class="meta"><span id="count"></span><span id="score"></span></div>
+<div class="card" id="card"></div>
+<p class="note">الأجوبة مبنية على مستند قَيْظ وعرضه. الأرقام اللي من المحاكاة مكتوب عليها إنها محاكاة.</p>
+</div>
+<script>
+{
+const Q=[
+{t:"الفكرة",q:"وش مشروعك في جملتين؟",a:"العامل في المصنع الحار يشيل الخوذة والكمامة لأنها تزيد حرارته، والمصنع يعاقبه بدون ما يعرف السبب. قَيْظ يربط كاميرا تكشف لبس المعدات بحساس حرارة، فيعرف المصنع وين وأي ساعة يبرّد.",k:["المشكلة: الحر يخلي العامل يشيل معداته","الحل: كاميرا + حساس حرارة","النتيجة: تبريد المكان بدل العقوبة"]},
+{t:"الأصالة",q:"كشف الخوذة بالكاميرا موجود، وش الجديد عندك؟",a:"الجديد إني أربط كشف المعدات بقياس الحرارة في نفس المكان ونفس الدقيقة، عشان أعرف السبب مو بس المخالفة. وبحث من الرياض في أغسطس 2026 كتب إن هذي الخطوة الجاية.",k:["الموجود: كاميرات تسجل مخالفة، وحساسات تقيس الحرارة","الجديد: الربط بينهم","بحث الرياض طلبها بالاسم"]},
+{t:"الأصالة",q:"وش الفرق بينك وبين أجهزة قياس حرارة المصانع مثل Perry Weather؟",a:"هم يقيسون الحرارة وينبهون للراحة، بس ما يعرفون إذا العمال شالوا معداتهم. قَيْظ يربط الاثنين ويطلع نقطة الانكسار لكل منطقة.",k:["هم: حرارة بس","قَيْظ: حرارة + لبس المعدات","نقطة الانكسار لكل منطقة"]},
+{t:"الدليل",q:"كيف تعرفين إن المصانع السعودية حارة أصلًا؟ أغلبها مكيف.",a:"مو كل المصنع: المكاتب وغرف التحكم غالبًا مكيفة، بس صالات الإنتاج الثقيلة والمستودعات حارة. ودراسة على مصنع حديد في الجبيل (2020) قاست متوسط إجهاد حراري 32.5 درجة، فوق الحد المسموح، و24٪ من العمال في منطقة الخطر.",k:["قَيْظ للمناطق الحارة مو المكيفة","دراسة الجبيل: 32.5 درجة، 24٪ في الخطر","الدراسة ما تحدد داخل الصالة أو خارجها"]},
+{t:"التجربة",q:"جربتيه في مصنع حقيقي؟",a:"لا للحين. جربت نموذج كشف المعدات على 6 صور ما تدرّب عليها، وعدّ 7 خوذ والحقيقة 5، و10 أشخاص من 13. والخطوة الجاية تجربة في مصنع واحد لمدة أسبوعين.",k:["قولي «لا للحين» بثقة","تجربة الصور: 7 مقابل 5، و10 من 13","الخطوة الجاية: مصنع واحد، أسبوعين"]},
+{t:"الأرقام",q:"من وين جبتي إن نقطة الانكسار 32 درجة؟",a:"32 درجة رقم من المحاكاة عشان أوضح الطريقة، مو قياس. قَيْظ نفسه هو اللي يقيس الرقم الحقيقي لكل منطقة.",k:["لا تقولين إنه رقم حقيقي","المحاكاة توضح الطريقة","الرقم الحقيقي يطلع من التجربة"]},
+{t:"الأثر",q:"كيف تقيسين أثر مشروعك؟",a:"بثلاث أرقام: نسبة العمال اللابسين معداتهم قبل التبريد وبعده في نفس المنطقة، ونقطة الانكسار لكل منطقة، والإصابات في المناطق الحارة على مدى أشهر.",k:["نسبة اللبس قبل وبعد","نقطة الانكسار","الإصابات"]},
+{t:"الدقة",q:"النموذج غلط في العدّ، كيف تعتمدين عليه؟",a:"التجربة صغيرة، 6 صور، والمقارنة بالعدد. عدّ خوذتين زيادة وفاته 3 أشخاص. وقَيْظ يحسب نسب على مدى ساعات، مو قرار على صورة وحدة، فالغلط الصغير ما يغيّر الصورة الكبيرة كثير. وأقدر أحسن النموذج بصور من المصنع نفسه.",k:["اعترفي بالأخطاء بالأرقام","النسب على ساعات تخفف أثر الغلط","التحسين: تدريب على صور المصنع"]},
+{t:"الدقة",q:"هل يكشف الكمامة؟",a:"النموذج اللي جربته يكشف الخوذة والسترة والقفازات بس. الكمامة خطوة جاية بنموذج ثاني أو بتدريب على صور.",k:["لا للحين","هي أول خطوة جاية"]},
+{t:"الخصوصية",q:"العمال بيحسون إنهم مراقبين، وش رأيك؟",a:"قَيْظ يعدّ بس، ما يحفظ وجوه ولا أسماء، والصور ما تطلع من المصنع. والنتيجة توصية تبريد للمكان مو قائمة مخالفين، والتجربة بموافقة المصنع وإعلام العمال.",k:["يعدّ بس","للمكان مو للشخص","بموافقة وإعلام"]},
+{t:"الأمن",q:"لو أحد اخترق النظام؟",a:"قَيْظ على شبكة منفصلة عن شبكة المكائن، والاتصال مشفّر، والصلاحيات محدودة. وهذي إجراءات مقترحة في التصميم، ما انجربت للحين.",k:["شبكة منفصلة، تشفير، صلاحيات","قولي إنها مقترحة"]},
+{t:"الأمن",q:"ممكن أحد يخدع الكاميرا؟",a:"نعم، ممكن برقعة مطبوعة تخلي الكاميرا تشوف خوذة مو موجودة. اشتغلت قبل على حماية أنظمة الرؤية من هالنوع من الهجمات في مشروع NeuroShield، وأقدر أطبقه هنا.",k:["اعترفي بالخطر","اربطيه بخبرتك في NeuroShield"]},
+{t:"المصنع",q:"ليش المصنع يدفع على قَيْظ؟",a:"لأنه يعرف بالضبط وين يبرّد بدل ما يبرّد كل المصنع، ويقلل الإصابات، ويرفع التزام العمال بالسلامة بدون عقوبات.",k:["تبريد ذكي في المكان الصح","سلامة أعلى","بدون ما أذكر أرقام تكلفة ما عندي"]},
+{t:"الاسم",q:"ليش سميتيه قَيْظ؟",a:"قَيْظ يعني أشد حر الصيف، وهو أصل المشكلة اللي يحلها المشروع.",k:["معنى الكلمة","يرتبط بالمشكلة"]}
+];
+let order=Q.map((_,i)=>i),pos=0,known=0,missed=[],shown=false,round=1;
+const $=id=>document.getElementById(id);
+function upd(){$('prog').style.width=(pos/order.length*100)+'%';$('count').textContent=`السؤال ${Math.min(pos+1,order.length)} من ${order.length}${round>1?' · مراجعة':''}`;$('score').textContent=`عرفتي ${known}`;}
+function render(){
+ upd();
+ if(pos>=order.length){
+  $('card').innerHTML=`<div class="done"><div class="big">${known} / ${Q.length}</div><p>${missed.length?`باقي ${missed.length} سؤال تحتاجين تراجعينه.`:'عرفتيهم كلهم.'}</p></div>
+  <div class="btns">${missed.length?'<button class="pri" id="again">أعيد اللي ما عرفتها</button>':''}<button class="sec" id="reset">من البداية</button></div>`;
+  $('again')?.addEventListener('click',()=>{order=missed.slice();missed=[];pos=0;round++;render()});
+  $('reset').addEventListener('click',()=>{order=Q.map((_,i)=>i);pos=0;known=0;missed=[];round=1;render()});
+  return}
+ const x=Q[order[pos]];shown=false;
+ $('card').innerHTML=`<span class="tag">${x.t}</span><h2 class="q">${x.q}</h2>
+ <textarea id="mine" placeholder="اكتبي جوابك هنا، أو قوليه بصوت عالي"></textarea>
+ <div class="ans" id="ans"><p>${x.a}</p><ul>${x.k.map(k=>`<li>${k}</li>`).join('')}</ul></div>
+ <div class="btns" id="btns"><button class="pri" id="show">وريني الجواب</button></div>`;
+ $('show').addEventListener('click',()=>{$('ans').classList.add('show');
+  $('btns').innerHTML='<button class="okb" id="ok">عرفتها</button><button class="sec" id="no">أحتاج أراجعها</button>';
+  $('ok').addEventListener('click',()=>{known++;pos++;render()});
+  $('no').addEventListener('click',()=>{missed.push(order[pos]);pos++;render()});});
+}
+window.claude?.hot?.snapshot(()=>({order,pos,known,missed,round}));
+const start=d=>{if(d&&Array.isArray(d.order)){({order,pos,known,missed,round}=d)}render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
