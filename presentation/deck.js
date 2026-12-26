@@ -161,16 +161,18 @@ s.addNotes("هذا منحنى محاكاة يوضح الشكل المتوقع. �
 // 6 camera test
 s = pres.addSlide({ masterName: "CONTENT" });
 s.addText("تجربة أولى: الكاميرا تقدر تعدّ المعدات", { placeholder: "title" });
-const cards=[["الخوذ","5","7","عدّ خوذتين زيادة"],["الأشخاص","13","10","فاته 3 أشخاص"]];
-cards.forEach(([t,a,b,n],i)=>{const x=W-M-5.8-i*6.1,y=1.8;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE,{x,y,w:5.8,h:3.3,fill:{color:"F3EEE8"},line:{color:"F3EEE8"},rectRadius:0.12});
-  s.addText(t,{...R,x:x+0.3,y:y+0.2,w:5.2,h:0.6,fontSize:24,bold:true,color:C.text1});
-  s.addText(a,{x:x+3.0,y:y+0.9,w:2.5,h:1.3,fontSize:64,bold:true,color:C.text1,align:"center",isTextBox:true});
-  s.addText(b,{x:x+0.3,y:y+0.9,w:2.5,h:1.3,fontSize:64,bold:true,color:C.accent1,align:"center",isTextBox:true});
-  s.addText("الحقيقة",{...R,align:"center",x:x+3.0,y:y+2.2,w:2.5,h:0.4,fontSize:15,color:"6B625B"});
-  s.addText("النموذج",{...R,align:"center",x:x+0.3,y:y+2.2,w:2.5,h:0.4,fontSize:15,color:"6B625B"});
-  s.addText(n,{...R,align:"center",x:x+0.3,y:y+2.65,w:5.2,h:0.45,fontSize:14,color:"4A423C"});});
-s.addText("6 صور من مجموعة بيانات ما تدرّب عليها النموذج (Roboflow Universe)، ونموذج ppe-detection-with-gloves. التجربة صغيرة والمقارنة بالعدد. النموذج ما يكشف الكمامة، فهذي خطوة جاية.",{...R,x:M,y:5.4,w:W-2*M,h:0.9,fontSize:15,color:"4A423C"});
+const cards=[["الخوذ","5","7","عدّ خوذتين زيادة"],["الأشخاص","13","10","فاته 3 أشخاص"],["النظارات","4","4","3 صح، فاتته وحدة وطلّع وحدة زيادة"],["الكمامات","3","5","كشف الثلاث كلها، وطلّع 2 زيادة"]];
+const cw4=(W-2*M-0.9)/4;
+cards.forEach(([t,a,b,n],i)=>{const x=W-M-cw4-i*(cw4+0.3),y=1.7;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE,{x,y,w:cw4,h:3.4,fill:{color:"F3EEE8"},line:{color:"F3EEE8"},rectRadius:0.12});
+  s.addText(t,{...R,align:"center",x:x+0.2,y:y+0.2,w:cw4-0.4,h:0.55,fontSize:22,bold:true,color:C.text1});
+  s.addText(a,{x:x+cw4/2,y:y+0.85,w:cw4/2-0.1,h:1.1,fontSize:54,bold:true,color:C.text1,align:"center",isTextBox:true});
+  s.addText(b,{x:x+0.1,y:y+0.85,w:cw4/2-0.1,h:1.1,fontSize:54,bold:true,color:C.accent1,align:"center",isTextBox:true});
+  s.addText("الحقيقة",{...R,align:"center",x:x+cw4/2,y:y+1.95,w:cw4/2-0.1,h:0.4,fontSize:14,color:"6B625B"});
+  s.addText("النموذج",{...R,align:"center",x:x+0.1,y:y+1.95,w:cw4/2-0.1,h:0.4,fontSize:14,color:"6B625B"});
+  s.addText(n,{...R,align:"center",x:x+0.15,y:y+2.45,w:cw4-0.3,h:0.75,fontSize:14,color:"4A423C"});});
+s.addText("كل مجموعة 6 صور ما تدرّب عليها النموذج (Roboflow Universe). الخوذ والأشخاص: نموذج ppe-detection-with-gloves. النظارات والكمامات: نموذج cppe5 من Sanjitha (CC BY 4.0). التجربة صغيرة والمقارنة بالعدد، والأخطاء محسوبة حسب تصنيف الصور.",{...R,x:M,y:5.35,w:W-2*M,h:1.0,fontSize:14,color:"4A423C"});
+s.addNotes("جرّبت قبل cppe5 نموذجين ثانيين للكمامة والنظارة وما نجحوا: ما كشفوا ولا نظارة من 4. ممكن تصنيف الصور نفسه ناقص، فبعض الأخطاء ممكن تكون كمامات موجودة فعلًا.");
 
 // 7 impact
 s = pres.addSlide({ masterName: "CONTENT" });
@@ -214,7 +216,7 @@ s.addNotes("هذي إجراءات مقترحة للتصميم، مو مجرّب�
 // 8 next
 s = pres.addSlide({ masterName: "CONTENT" });
 s.addText("الخطوات الجاية", { placeholder: "title" });
-const nx=[["نموذج للكمامة والنظارة","نضيف كشف الكمامة، لأن النموذج الحالي يكشف الخوذة والسترة والقفازات بس."],["تجربة في مصنع واحد","كاميرا وحساس في منطقتين: حارة وباردة، لمدة أسبوعين."],["نقيس نقطة الانكسار الحقيقية","ونجرّب تبريد منطقة وحدة ونقارن نسبة اللبس قبل وبعد."]];
+const nx=[["نموذج واحد لكل المعدات","ندرّب نموذج واحد على صور من المصنع نفسه، يكشف الخوذة والكمامة والنظارة مع بعض."],["تجربة في مصنع واحد","كاميرا وحساس في منطقتين: حارة وباردة، لمدة أسبوعين."],["نقيس نقطة الانكسار الحقيقية","ونجرّب تبريد منطقة وحدة ونقارن نسبة اللبس قبل وبعد."]];
 nx.forEach(([t,d],i)=>{const y=1.75+i*1.55;
   circle(s,W-M-0.9,y,0.9,String(i+1),"2F6F8A");
   s.addText(t,{...R,x:M,y:y-0.05,w:W-2*M-1.2,h:0.55,fontSize:24,bold:true,color:C.text1});
