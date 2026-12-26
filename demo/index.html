@@ -93,7 +93,7 @@ footer{margin-top:18px;font-size:13px;color:var(--mute)}
     </div>
     <svg id="plan" viewBox="0 0 640 380" role="img" aria-label="مخطط المصنع ملوّن حسب الإجهاد الحراري"></svg>
     <div class="legend"><span>بارد</span><i></i><span>خطر</span></div>
-    <p class="note" style="margin:6px 0 0">الرقم الكبير في كل منطقة نسبة العمال اللابسين معداتهم كاملة. الضغط على أي منطقة يعرض تفاصيلها.</p>
+    <p class="note" style="margin:6px 0 0">الرقم الكبير في كل منطقة متوسط نسبة لبس المعدات الأربع. الضغط على أي منطقة يعرض تفاصيلها.</p>
   </section>
 
   <aside class="card" id="detail"></aside>
@@ -113,9 +113,9 @@ footer{margin-top:18px;font-size:13px;color:var(--mute)}
       <label>المنطقة <select id="wZone"></select></label>
       <label>التبريد
         <select id="wCool">
-          <option value="2">مروحة (أقل بدرجتين)</option>
-          <option value="4" selected>مظلة وتهوية (أقل بأربع)</option>
-          <option value="7">تبريد تبخيري (أقل بسبع)</option>
+          <option value="2">شفط الهواء الحار (أقل بدرجتين)</option>
+          <option value="4" selected>مظلة وعزل للسقف (أقل بأربع)</option>
+          <option value="7">مكيف موضعي (أقل بسبع)</option>
         </select>
       </label>
     </div>
@@ -139,7 +139,7 @@ footer{margin-top:18px;font-size:13px;color:var(--mute)}
 </section>
 
 <footer>
-  الحرارة الخارجية تقريبية لمتوسطات الرياض، والإجهاد الحراري محسوب بمعادلة تقريبية للأماكن المغلقة. العلاقة بين الحرارة ولبس المعدات هنا افتراض للمحاكاة، والمشروع هدفه يقيسها فعليًا.
+  الحرارة الخارجية تقريبية لمتوسطات الرياض، والإجهاد الحراري محسوب من الحرارة والرطوبة بمعادلة تقريبية معروفة لمؤشر WBGT، مع زيادة للحرارة المشعّة جنب الأفران. التبريد هنا يخفض حرارة الهواء بدون ما يزيد الرطوبة. العلاقة بين الحرارة ولبس المعدات هنا افتراض للمحاكاة، والمشروع هدفه يقيسها فعليًا.
 </footer>
 </div>
 
@@ -160,8 +160,12 @@ let month=2,hour=14,sel='furn',timer=null;
 
 function outTemp(m,h){const M=MONTHS[m];const t=Math.cos((h-15)/24*2*Math.PI);return M.min+(M.max-M.min)*(t+1)/2}
 function zoneTemp(z,m,h,cool=0){if(z.fixed)return z.fixed;let t=outTemp(m,h)+z.off;if(z.cap)t=Math.min(t,z.cap);return t-cool}
-function wbgt(t,rh,rad){const e=rh/100*6.105*Math.exp(17.27*t/(237.7+t));return 0.567*t+0.393*e+3.94+rad}
-function zW(z,m,h,cool=0){return wbgt(zoneTemp(z,m,h,cool),MONTHS[m].rh,z.rad)}
+// vapour pressure (hPa) at temperature t and relative humidity rh
+function vp(t,rh){return rh/100*6.105*Math.exp(17.27*t/(237.7+t))}
+// BoM approximation of WBGT from air temperature and vapour pressure, plus a radiant term near furnaces
+function wbgt(t,e,rad){return 0.567*t+0.393*e+3.94+rad}
+// heating air indoors keeps its water content, so vapour pressure comes from outdoor air; air-conditioned rooms are dried to their own humidity
+function zW(z,m,h,cool=0){const t=zoneTemp(z,m,h,cool);const e=z.fixed?vp(t,MONTHS[m].rh):vp(outTemp(m,h),MONTHS[m].rh);return wbgt(t,e,z.rad)}
 function wear(p,w){return 0.3+0.67/(1+Math.exp((w-p.w50)/1.6))}
 function all(w){return PPE.reduce((a,p)=>a+wear(p,w),0)/PPE.length}
 function color(w){const s=[[18,'#2f6f8a'],[24,'#e9c46a'],[28,'#f08c3a'],[31,'#d9480f'],[35,'#8f1d0b']];
@@ -188,7 +192,7 @@ function drawDetail(){
  const state=a>=0.8?['ضمن الحد','var(--ok)']:a>=0.6?['تحت الحد','var(--heat)']:['خطر','#8f1d0b'];
  $('detail').innerHTML=`<h2>${z.n}</h2><p class="note" style="margin:0">${MONTHS[month].n}، الساعة ${hl(hour)}</p>
  <div class="kpis"><div><small>الإجهاد الحراري</small><span class="big">${w.toFixed(1)}°</span></div>
- <div><small>لابسين المعدات كاملة</small><span class="big" style="color:${state[1]}">${pct(a)}</span></div></div>
+ <div><small>متوسط لبس المعدات</small><span class="big" style="color:${state[1]}">${pct(a)}</span></div></div>
  ${PPE.map(p=>{const v=wear(p,w);return`<div class="row"><span>${p.n}</span><span class="bar"><b style="width:${v*100}%;background:${v>=0.8?'var(--ok)':'var(--heat)'}"></b></span><em>${pct(v)}</em></div>`}).join('')}
  <p style="margin:12px 0 0">نقطة الانكسار في المحاكاة: <b>${BP.toFixed(1)}°</b>. فوقها تنزل نسبة اللبس تحت 80٪، والحالة هنا: <b style="color:${state[1]}">${state[0]}</b>.</p>`;
 }
@@ -196,7 +200,7 @@ function drawDetail(){
 function rng(s){return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
 function drawScatter(){
  const svg=$('scatter'),W=svg.clientWidth||600,H=300,p={l:44,r:16,t:14,b:40};
- const x0=14,x1=40,X=w=>W-p.r-(w-x0)/(x1-x0)*(W-p.l-p.r),Y=v=>p.t+(1-v)*(H-p.t-p.b);
+ const x0=12,x1=40,X=w=>W-p.r-(w-x0)/(x1-x0)*(W-p.l-p.r),Y=v=>p.t+(1-v)*(H-p.t-p.b);
  const r=rng(7+month);let pts='';
  ZONES.forEach(z=>{for(let h=6;h<=18;h++){const w=zW(z,month,h);const v=Math.max(0,Math.min(1,all(w)+(r()-0.5)*0.12));
   pts+=`<circle cx="${X(w)}" cy="${Y(v)}" r="5" fill="${color(w)}" fill-opacity=".85"><title>${z.n} ${hl(h)}: ${pct(v)}</title></circle>`}});
