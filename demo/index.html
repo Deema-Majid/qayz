@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قَيْظ: الحر ومعدات السلامة</title>
+<meta name="claude:search" content="لوحة تفاعلية بالعربي تحاكي مصنعًا في الرياض وتبيّن في أي منطقة وأي ساعة يبدأ العمال بخلع معدات السلامة بسبب الحر. فيها مخطط مصنع ملوّن بدرجة الإجهاد الحراري، ومنزلق للساعة والشهر، ومنحنى يربط الحرارة بنسبة لبس المعدات، وحاسبة ماذا لو بردنا المنطقة. نموذج تجريبي ببيانات محاكاة لمشروع بحثي طلابي عن السلامة المهنية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e9,#17120f);--card:light-dark(#fffdf9,#221b17);--ink:light-dark(#1f1a17,#f3ece4);--mute:light-dark(#6b625b,#b8ada3);
+--line:light-dark(#e3d9cc,#3a2f28);--heat:#d9480f;--cool:light-dark(#2f6f8a,#6fb3cf);--ok:light-dark(#2b7a4b,#6cc08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,7vw,56px);color:var(--heat)}
+h2{font-size:22px;margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:14px}
+header p{margin:4px 0 0;font-size:19px;font-weight:500}
+.note{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px}
+label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+select,input[type=range],button{font:inherit;font-size:16px}
+select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input[type=range]{width:180px;accent-color:var(--heat);min-height:44px}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--heat);color:#fff;font-weight:700;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+#hourOut{font-weight:700;color:var(--ink);min-width:4.5em}
+svg text{font-family:"IBM Plex Sans Arabic",sans-serif}
+#plan{width:100%;height:auto;display:block}
+.zone{cursor:pointer}
+.zone rect{stroke:var(--card);stroke-width:4}
+.zone.sel rect{stroke:var(--ink);stroke-width:4}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{flex:1;height:10px;border-radius:6px;background:linear-gradient(to left,#2f6f8a,#e9c46a,#f08c3a,#d9480f,#8f1d0b)}
+.big{font-family:"Readex Pro",sans-serif;font-size:44px;font-weight:700;line-height:1}
+.row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:15px}
+.row span:first-child{width:6.5em;flex:none}
+.bar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar b{display:block;height:100%;border-radius:6px}
+.row em{font-style:normal;width:3.2em;text-align:left;font-weight:700}
+.kpis{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px}
+.kpis div{flex:1 1 120px}
+.kpis small{display:block;color:var(--mute);font-size:13px}
+#scatter{width:100%;height:300px;display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.steps b{display:block;font-family:"Readex Pro",sans-serif;color:var(--heat)}
+.sec{margin-top:16px}
+.whatif{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ba{display:flex;gap:16px;align-items:end}
+.ba div{text-align:center}
+.ba small{display:block;color:var(--mute);font-size:13px}
+.arrow{font-size:28px;color:var(--mute)}
+ul.rank{list-style:none;padding:0;margin:0}
+footer{margin-top:18px;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>قَيْظ</h1>
+    <p>متى يتخلى العامل عن معدات السلامة بسبب الحر؟</p>
+  </div>
+  <div class="note">نموذج تجريبي ببيانات محاكاة لمصنع في الرياض، وليست قياسات حقيقية.</div>
+</header>
+
+<div class="grid">
+  <section class="card">
+    <div class="ctrl">
+      <label>الشهر
+        <select id="month">
+          <option value="0">يناير</option>
+          <option value="1">أبريل</option>
+          <option value="2" selected>يوليو</option>
+          <option value="3">أغسطس</option>
+        </select>
+      </label>
+      <label>الساعة
+        <input id="hour" type="range" min="6" max="18" step="1" value="14" aria-label="الساعة">
+        <span id="hourOut"></span>
+      </label>
+      <button id="play" type="button">شغّل اليوم</button>
+    </div>
+    <svg id="plan" viewBox="0 0 640 380" role="img" aria-label="مخطط المصنع ملوّن حسب الإجهاد الحراري"></svg>
+    <div class="legend"><span>بارد</span><i></i><span>خطر</span></div>
+    <p class="note" style="margin:6px 0 0">الرقم الكبير في كل منطقة نسبة العمال اللابسين معداتهم كاملة. اضغطي أي منطقة.</p>
+  </section>
+
+  <aside class="card" id="detail"></aside>
+</div>
+
+<section class="card sec">
+  <h2 id="scTitle">كل ما زاد الحر، قل لبس المعدات</h2>
+  <p class="note" id="scSub" style="margin:0 0 6px"></p>
+  <svg id="scatter" role="img" aria-label="العلاقة بين الإجهاد الحراري ونسبة لبس المعدات"></svg>
+</section>
+
+<div class="grid sec">
+  <section class="card">
+    <h2>ماذا لو بردنا المنطقة؟</h2>
+    <p class="note" style="margin:0 0 10px">هذا الأثر اللي ينقاس: نسبة اللبس قبل التبريد وبعده، في نفس المنطقة ونفس الساعة.</p>
+    <div class="whatif">
+      <label>المنطقة <select id="wZone"></select></label>
+      <label>التبريد
+        <select id="wCool">
+          <option value="2">مروحة (أقل بدرجتين)</option>
+          <option value="4" selected>مظلة وتهوية (أقل بأربع)</option>
+          <option value="7">تبريد تبخيري (أقل بسبع)</option>
+        </select>
+      </label>
+    </div>
+    <div class="ba" id="ba" style="margin-top:14px"></div>
+  </section>
+  <section class="card">
+    <h2>أي منطقة تحتاج تبريد أول؟</h2>
+    <p class="note" style="margin:0 0 8px">عدد الساعات في اليوم اللي تنزل فيها نسبة اللبس تحت 80٪.</p>
+    <ul class="rank" id="rank"></ul>
+  </section>
+</div>
+
+<section class="sec">
+  <h2 style="margin-bottom:10px">كيف يشتغل قَيْظ</h2>
+  <ol class="steps">
+    <li><b>١. الكاميرا</b>كاميرا المصنع تكتشف كل دقيقة: العامل لابس خوذة؟ كمامة؟ نظارة؟ قفازات؟</li>
+    <li><b>٢. الحساس</b>حساس حرارة ورطوبة رخيص في كل منطقة يحسب مؤشر الإجهاد الحراري.</li>
+    <li><b>٣. الربط</b>البرنامج يحسب لكل منطقة وساعة نسبة اللبس، ويلقى الدرجة اللي تبدأ تنزل عندها.</li>
+    <li><b>٤. التوصية</b>يقول للمصنع وين يبرّد أول، بدل ما يعاقب العامل. ويعدّ بس، بدون وجوه ولا أسماء.</li>
+  </ol>
+</section>
+
+<footer>
+  الحرارة الخارجية تقريبية لمتوسطات الرياض، والإجهاد الحراري محسوب بمعادلة تقريبية للأماكن المغلقة. العلاقة بين الحرارة ولبس المعدات هنا افتراض للمحاكاة، والمشروع هدفه يقيسها فعليًا.
+</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MONTHS=[{n:'يناير',max:20,min:9,rh:45},{n:'أبريل',max:32,min:19,rh:25},{n:'يوليو',max:43,min:29,rh:10},{n:'أغسطس',max:43,min:29,rh:12}];
+const ZONES=[
+ {id:'furn',n:'الأفران والصهر',x:20,y:20,w:250,h:160,off:7,rad:1.5},
+ {id:'line',n:'خط الإنتاج',x:285,y:20,w:335,h:160,off:3,rad:0},
+ {id:'dock',n:'رصيف التحميل',x:20,y:195,w:170,h:165,off:2,rad:1.5},
+ {id:'store',n:'المستودع',x:205,y:195,w:210,h:165,off:4.5,rad:0.5},
+ {id:'pack',n:'التعبئة والتغليف',x:430,y:195,w:190,h:90,off:1,rad:0,cap:30},
+ {id:'ctrl',n:'غرفة التحكم',x:430,y:300,w:190,h:60,off:0,rad:0,fixed:24}
+];
+const PPE=[{n:'الخوذة',w50:35},{n:'الكمامة',w50:32},{n:'النظارة',w50:33.5},{n:'القفازات',w50:36}];
+let month=2,hour=14,sel='furn',timer=null;
+
+function outTemp(m,h){const M=MONTHS[m];const t=Math.cos((h-15)/24*2*Math.PI);return M.min+(M.max-M.min)*(t+1)/2}
+function zoneTemp(z,m,h,cool=0){if(z.fixed)return z.fixed;let t=outTemp(m,h)+z.off;if(z.cap)t=Math.min(t,z.cap);return t-cool}
+function wbgt(t,rh,rad){const e=rh/100*6.105*Math.exp(17.27*t/(237.7+t));return 0.567*t+0.393*e+3.94+rad}
+function zW(z,m,h,cool=0){return wbgt(zoneTemp(z,m,h,cool),MONTHS[m].rh,z.rad)}
+function wear(p,w){return 0.3+0.67/(1+Math.exp((w-p.w50)/1.6))}
+function all(w){return PPE.reduce((a,p)=>a+wear(p,w),0)/PPE.length}
+function color(w){const s=[[18,'#2f6f8a'],[24,'#e9c46a'],[28,'#f08c3a'],[31,'#d9480f'],[35,'#8f1d0b']];
+ if(w<=s[0][0])return s[0][1];for(let i=1;i<s.length;i++)if(w<=s[i][0]){const[a,ca]=s[i-1],[b,cb]=s[i];return mix(ca,cb,(w-a)/(b-a))}return s[s.length-1][1]}
+function mix(a,b,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function hl(h){const s=h<12?'ص':'م';const x=h%12||12;return x+':00 '+s}
+function pct(x){return Math.round(x*100)+'٪'}
+// break point: WBGT where overall wearing falls below 80%
+function breakPoint(){let lo=15,hi=45;for(let i=0;i<40;i++){const m=(lo+hi)/2;all(m)>0.8?lo=m:hi=m}return lo}
+const BP=breakPoint();
+
+function drawPlan(){
+ const svg=$('plan');
+ svg.innerHTML=ZONES.map(z=>{const w=zW(z,month,hour),a=all(w),dark=w>27;const tc=dark?'#fff':'#1f1a17';
+  return `<g class="zone${z.id===sel?' sel':''}" data-id="${z.id}" tabindex="0" role="button" aria-label="${z.n}">
+  <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12" fill="${color(w)}"/>
+  <text x="${z.x+z.w-12}" y="${z.y+26}" text-anchor="start" direction="rtl" font-size="15" font-weight="700" fill="${tc}">${z.n}</text>
+  <text x="${z.x+z.w/2}" y="${z.y+z.h/2+14}" text-anchor="middle" font-size="${z.h>80?34:24}" font-weight="700" fill="${tc}">${pct(a)}</text>
+  <text x="${z.x+12}" y="${z.y+z.h-12}" text-anchor="end" direction="rtl" font-size="13" fill="${tc}">${w.toFixed(1)}°</text></g>`}).join('');
+ svg.querySelectorAll('.zone').forEach(g=>{const f=()=>{sel=g.dataset.id;render()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+}
+function drawDetail(){
+ const z=ZONES.find(z=>z.id===sel),w=zW(z,month,hour),a=all(w);
+ const state=a>=0.8?['ضمن الحد','var(--ok)']:a>=0.6?['تحت الحد','var(--heat)']:['خطر','#8f1d0b'];
+ $('detail').innerHTML=`<h2>${z.n}</h2><p class="note" style="margin:0">${MONTHS[month].n}، الساعة ${hl(hour)}</p>
+ <div class="kpis"><div><small>الإجهاد الحراري</small><span class="big">${w.toFixed(1)}°</span></div>
+ <div><small>لابسين المعدات كاملة</small><span class="big" style="color:${state[1]}">${pct(a)}</span></div></div>
+ ${PPE.map(p=>{const v=wear(p,w);return`<div class="row"><span>${p.n}</span><span class="bar"><b style="width:${v*100}%;background:${v>=0.8?'var(--ok)':'var(--heat)'}"></b></span><em>${pct(v)}</em></div>`}).join('')}
+ <p style="margin:12px 0 0">نقطة الانكسار في المحاكاة: <b>${BP.toFixed(1)}°</b>. فوقها تنزل نسبة اللبس تحت 80٪، والحالة هنا: <b style="color:${state[1]}">${state[0]}</b>.</p>`;
+}
+// seeded noise for simulated observations
+function rng(s){return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+function drawScatter(){
+ const svg=$('scatter'),W=svg.clientWidth||600,H=300,p={l:44,r:16,t:14,b:40};
+ const x0=14,x1=40,X=w=>W-p.r-(w-x0)/(x1-x0)*(W-p.l-p.r),Y=v=>p.t+(1-v)*(H-p.t-p.b);
+ const r=rng(7+month);let pts='';
+ ZONES.forEach(z=>{for(let h=6;h<=18;h++){const w=zW(z,month,h);const v=Math.max(0,Math.min(1,all(w)+(r()-0.5)*0.12));
+  pts+=`<circle cx="${X(w)}" cy="${Y(v)}" r="5" fill="${color(w)}" fill-opacity=".85"><title>${z.n} ${hl(h)}: ${pct(v)}</title></circle>`}});
+ let path='';for(let w=x0;w<=x1;w+=0.25)path+=(path?'L':'M')+X(w).toFixed(1)+','+Y(all(w)).toFixed(1);
+ const ticks=[15,20,25,30,35,40].map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="${p.t}" y2="${H-p.b}" stroke="var(--line)"/><text x="${X(t)}" y="${H-p.b+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${t}°</text>`).join('');
+ const yt=[0,0.5,0.8,1].map(v=>`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v===0.8?'stroke-dasharray="5 4"':''}/><text x="${W-p.r+2}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)" transform="translate(${-(W-p.l-p.r)-6},0)">${pct(v)}</text>`).join('');
+ const bx=X(BP);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=ticks+yt+`<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+pts+
+ `<line x1="${bx}" x2="${bx}" y1="${p.t}" y2="${H-p.b}" stroke="var(--heat)" stroke-width="2"/>
+ <text x="${bx-6}" y="${p.t+14}" text-anchor="start" direction="rtl" font-size="13" font-weight="700" fill="var(--heat)">نقطة الانكسار ${BP.toFixed(1)}°</text>
+ <text x="${(W)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">الإجهاد الحراري (درجة مئوية تقريبية)</text>`;
+ $('scSub').textContent=`كل نقطة منطقة في ساعة من ${MONTHS[month].n}. الخط المتقطع حد 80٪، والخط الأحمر الدرجة اللي يبدأ عندها الانكسار.`;
+}
+function drawWhatIf(){
+ const z=ZONES.find(z=>z.id===$('wZone').value),c=+$('wCool').value;
+ const b=all(zW(z,month,hour)),a=all(zW(z,month,hour,c));
+ $('ba').innerHTML=`<div><small>قبل</small><span class="big" style="color:var(--heat)">${pct(b)}</span></div><span class="arrow">←</span>
+ <div><small>بعد</small><span class="big" style="color:var(--ok)">${pct(a)}</span></div>
+ <p style="margin:0;flex:1 1 180px">في ${z.n} الساعة ${hl(hour)}، ${a>b+0.005?'يزيد اللابسين '+Math.round((a-b)*100)+' نقطة.':'ما يتغير شيء لأن المكان أصلًا ضمن الحد.'}</p>`;
+}
+function drawRank(){
+ const rows=ZONES.map(z=>{let n=0;for(let h=6;h<=18;h++)if(all(zW(z,month,h))<0.8)n++;return{z,n}}).sort((a,b)=>b.n-a.n);
+ $('rank').innerHTML=rows.map(r=>`<li class="row"><span>${r.z.n}</span><span class="bar"><b style="width:${r.n/13*100}%;background:var(--heat)"></b></span><em>${r.n} س</em></li>`).join('');
+}
+function render(){$('hourOut').textContent=hl(hour);drawPlan();drawDetail();drawScatter();drawWhatIf();drawRank()}
+
+$('wZone').innerHTML=ZONES.filter(z=>!z.fixed).map(z=>`<option value="${z.id}">${z.n}</option>`).join('');
+$('month').addEventListener('change',e=>{month=+e.target.value;render()});
+$('hour').addEventListener('input',e=>{hour=+e.target.value;render()});
+$('wZone').addEventListener('change',drawWhatIf);$('wCool').addEventListener('change',drawWhatIf);
+$('play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='شغّل اليوم';return}
+ $('play').textContent='وقّف';hour=6;timer=setInterval(()=>{$('hour').value=hour;render();hour++;if(hour>18){clearInterval(timer);timer=null;hour=18;$('play').textContent='شغّل اليوم'}},700)});
+const ro=new ResizeObserver(drawScatter);ro.observe($('scatter'));
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
