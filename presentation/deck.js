@@ -32,10 +32,11 @@ function bullets(s,items,x,y,w,size){s.addText(items.map((t,i)=>({text:t,options
 // 1 title
 let s = pres.addSlide({ masterName: "DARK" });
 const CT = { rtlMode: true, align: "center", isTextBox: true, margin: 0 };
-s.addImage({path:"../logo/qayz-mark-light-crop.png",x:(W-3.0)/2,y:0.95,w:3.0,h:3.0*255/432,altText:"شعار قَيْظ: خوذة سلامة فيها ترمومتر"});
-s.addText("قَيْظ", { ...CT, x: M, y: 2.8, w: W-2*M, h: 1.75, fontSize: 110, bold: true, color: "D9480F" });
-s.addText("متى يتخلى العامل عن معدات السلامة بسبب الحر؟", { ...CT, x: M, y: 5.0, w: W-2*M, h: 0.75, fontSize: 32, color: "FFFFFF" });
-s.addText("المخالف الحقيقي هو الحر، مو العامل.", { ...CT, x: M, y: 5.75, w: W-2*M, h: 0.75, fontSize: 32, bold: true, color: "F08C3A" });
+const LW = 3.0, LH = LW*255/432, NW = 2.1, GAP = 0.45, GX = (W-(LW+GAP+NW))/2+0.07, RY = 1.75;
+s.addImage({path:"../logo/qayz-mark-light-crop.png",x:GX,y:RY,w:LW,h:LH,altText:"شعار قَيْظ: خوذة سلامة فيها ترمومتر"});
+s.addText("قَيْظ", { rtlMode: true, align: "left", isTextBox: true, margin: 0, x: GX+LW+GAP, y: RY+LH/2-0.95, w: NW, h: 1.75, fontSize: 110, bold: true, color: "D9480F", valign: "middle" });
+s.addText("متى يتخلى العامل عن معدات السلامة بسبب الحر؟", { ...CT, x: M, y: 4.25, w: W-2*M, h: 0.75, fontSize: 32, color: "FFFFFF" });
+s.addText("المخالف الحقيقي هو الحر، مو العامل.", { ...CT, x: M, y: 5.0, w: W-2*M, h: 0.75, fontSize: 32, bold: true, color: "F08C3A" });
 s.addText("هاكاثون صناعيو المستقبل · مسار المكتشف · ديما ماجد المعارك", { ...CT, x: M, y: 6.8, w: W-2*M, h: 0.45, fontSize: 16, color: "B8ADA3" });
 s.addNotes("قَيْظ يعني أشد حر الصيف. المشروع يدرس متى يشيل العامل معدات السلامة بسبب الحر داخل المصنع.");
 
