@@ -35,7 +35,7 @@ s.addText("قَيْظ", { placeholder: "title" });
 s.addText("متى يتخلى العامل عن معدات السلامة بسبب الحر؟", { placeholder: "body" });
 s.addText("المخالف الحقيقي هو الحر، مو العامل.", { ...R, x: M, y: 4.55, w: W-2*M, h: 0.7, fontSize: 26, bold: true, color: "F08C3A" });
 s.addText("هاكاثون صناعيو المستقبل · مسار المكتشف · ديما ماجد المعارك", { ...R, x: M, y: 6.3, w: W-2*M, h: 0.5, fontSize: 16, color: "B8ADA3" });
-s.addImage({path:"../logo/qayz-mark-light.png",x:W-M-1.85,y:0.45,w:2.0,h:2.0,altText:"شعار قَيْظ: خوذة سلامة فيها ترمومتر"});
+s.addImage({path:"../logo/qayz-mark-light-crop.png",x:M+0.2,y:2.0,w:4.8,h:4.8*255/432,altText:"شعار قَيْظ: خوذة سلامة فيها ترمومتر"});
 s.addNotes("قَيْظ يعني أشد حر الصيف. المشروع يدرس متى يشيل العامل معدات السلامة بسبب الحر داخل المصنع.");
 
 
