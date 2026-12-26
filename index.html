@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://deema-majid.github.io/qayz/og.png">
 <meta property="og:url" content="https://deema-majid.github.io/qayz/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1A17'/%3E%3Ccircle cx='20' cy='32' r='7' fill='%232F6F8A'/%3E%3Ccircle cx='44' cy='32' r='11' fill='%23D9480F'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo/qayz-icon.png">
+<link rel="apple-touch-icon" href="logo/qayz-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
@@ -28,12 +29,12 @@ nav{position:sticky;top:0;z-index:5;background:var(--dark)}
 nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-block:12px;white-space:nowrap}
 nav a{color:#E8DFD6;text-decoration:none;font-size:15px}
 nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline}
-nav .brand{color:var(--heat);font-family:"Readex Pro";font-weight:700;font-size:18px}
+nav .brand{color:var(--heat);font-family:"Readex Pro";font-weight:700;font-size:18px;display:inline-flex;align-items:center;gap:8px}nav .brand img{display:block}
 header{background:var(--dark);color:#fff;padding:72px 0 64px}
 header h1{font-size:clamp(56px,10vw,104px);color:var(--heat)}
 header .q{font-size:clamp(22px,3.4vw,32px);margin:8px 0 18px;font-family:"Readex Pro";font-weight:500}
 header p{max-width:720px;color:#E8DFD6;margin:0 0 26px}
-.dots{display:flex;gap:10px;margin-bottom:24px}.dots i{width:18px;height:18px;border-radius:50%;display:block}
+.mark{display:block;width:120px;height:120px;margin:0 0 4px -10px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none}
 .btn.p{background:var(--heat);color:#fff}.btn.s{background:#fff;color:var(--dark)}
@@ -74,10 +75,10 @@ header::before{content:"";position:absolute;inset:-40% -10% auto auto;width:70vw
 header::after{content:"";position:absolute;inset:auto auto -50% -20%;width:60vw;height:60vw;max-width:700px;max-height:700px;background:radial-gradient(circle,rgba(47,111,138,.28),rgba(47,111,138,0) 60%);animation:glow 11s ease-in-out infinite alternate-reverse;pointer-events:none}
 header .wrap{position:relative;z-index:1}
 @keyframes glow{from{transform:translate(0,0) scale(1)}to{transform:translate(-6%,8%) scale(1.12)}}
-.dots i{animation:pulse 2.4s ease-in-out infinite}
-.dots i:nth-child(2){animation-delay:.3s}.dots i:nth-child(3){animation-delay:.6s}.dots i:nth-child(4){animation-delay:.9s}
+
+
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.35);opacity:1}}
-header h1,header .q,header p,header .btns{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+header .mark,header h1,header .q,header p,header .btns{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
 header .q{animation-delay:.15s}header p{animation-delay:.3s}header .btns{animation-delay:.45s}
 @keyframes rise{to{opacity:1;transform:none}}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -87,7 +88,7 @@ header .q{animation-delay:.15s}header p{animation-delay:.3s}header .btns{animati
 .btn{transition:transform .2s ease,box-shadow .2s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.25)}
 nav a.on{color:#fff;text-decoration:underline;text-decoration-color:var(--heat);text-underline-offset:6px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}header h1,header .q,header p,header .btns,.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}header .mark,header h1,header .q,header p,header .btns,.reveal{opacity:1;transform:none}}
 
 /* mobile */
 nav .wrap{scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}
@@ -118,12 +119,12 @@ nav a{padding:6px 2px;flex:0 0 auto}
 <body>
 <div id="bar" aria-hidden="true"></div>
 <nav aria-label="أقسام الصفحة"><div class="wrap">
-<a class="brand" href="#top">قَيْظ</a>
+<a class="brand" href="#top"><img src="logo/qayz-mark-light.png" alt="" width="28" height="28">قَيْظ</a>
 <a href="#problem">المشكلة</a><a href="#evidence">الدليل</a><a href="#who">لمين قَيْظ؟</a><a href="#new">وش الجديد</a><a href="#how">كيف يشتغل</a><a href="#demo">المحاكي</a><a href="#camera">تجربة الكاميرا</a><a href="#impact">الأثر</a><a href="#privacy">الخصوصية والأمان</a><a href="#next">الخطوات الجاية</a><a href="#sources">المصادر</a>
 </div></nav>
 
 <header id="top"><div class="wrap">
-<div class="dots" aria-hidden="true"><i style="background:#2F6F8A"></i><i style="background:#E9C46A"></i><i style="background:#F08C3A"></i><i style="background:#D9480F"></i></div>
+<img class="mark" src="logo/qayz-mark-light.png" alt="شعار قَيْظ: خوذة سلامة فيها ترمومتر" width="120" height="120">
 <h1>قَيْظ</h1>
 <p class="q">متى يتخلى العامل عن معدات السلامة بسبب الحر؟</p>
 <p>العامل في المصنع الحار يشيل الخوذة والكمامة لأنها تزيد حرارته، فيصير عرضة للإصابة، والمصنع يعاقبه بدون ما يعرف السبب. «قَيْظ» يربط كاميرا تكشف لبس معدات السلامة بحساسات حرارة في كل منطقة، فيعرف المصنع وين وأي ساعة يبرّد. النظام يعدّ فقط ولا يحفظ وجوهًا.</p>
