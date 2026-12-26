@@ -34,7 +34,7 @@ let s = pres.addSlide({ masterName: "DARK" });
 s.addText("قَيْظ", { placeholder: "title" });
 s.addText("متى يتخلى العامل عن معدات السلامة بسبب الحر؟", { placeholder: "body" });
 s.addText("هاكاثون صناعيو المستقبل · مسار المكتشف · ديما ماجد المعارك", { ...R, x: M, y: 6.3, w: W-2*M, h: 0.5, fontSize: 16, color: "B8ADA3" });
-[["2F6F8A",0],["E9C46A",1],["D9480F",2],["8F1D0B",3]].forEach(([c,i])=>s.addShape(pres.shapes.OVAL,{x:M+i*0.55,y:0.6,w:0.35,h:0.35,fill:{color:c},line:{color:c}}));
+s.addImage({path:"../logo/qayz-mark-light.png",x:W-M-1.85,y:0.45,w:2.0,h:2.0,altText:"شعار قَيْظ: خوذة سلامة فيها ترمومتر"});
 s.addNotes("قَيْظ يعني أشد حر الصيف. المشروع يدرس متى يشيل العامل معدات السلامة بسبب الحر داخل المصنع.");
 
 
@@ -249,6 +249,6 @@ s = pres.addSlide({ masterName: "DARK" });
 s.addText("قَيْظ", { placeholder: "title" });
 s.addText("نبرّد المكان، بدل ما نعاقب العامل.", { placeholder: "body" });
 s.addText("ديما ماجد المعارك · هاكاثون صناعيو المستقبل 2026",{...R,x:M,y:6.3,w:W-2*M,h:0.5,fontSize:16,color:"B8ADA3"});
-[["2F6F8A",0],["E9C46A",1],["D9480F",2],["8F1D0B",3]].forEach(([c,i])=>s.addShape(pres.shapes.OVAL,{x:M+i*0.55,y:0.6,w:0.35,h:0.35,fill:{color:c},line:{color:c}}));
+s.addImage({path:"../logo/qayz-mark-light.png",x:W-M-1.85,y:0.45,w:2.0,h:2.0,altText:"شعار قَيْظ: خوذة سلامة فيها ترمومتر"});
 
 (async()=>{await pres.writeFile({fileName:"qayz.pptx"});await applyTheme("qayz.pptx",THEME);console.log("ok")})();
