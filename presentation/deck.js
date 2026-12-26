@@ -84,7 +84,7 @@ who.forEach(([t,c,items],i)=>{const cw=(W-2*M-0.8)/3,x=W-M-cw-i*(cw+0.4),y=1.6;
   s.addText(t,{...R,align:"center",x:x+0.2,y:y+1.1,w:cw-0.4,h:0.9,fontSize:19,bold:true,color:C.text1,valign:"middle"});
   s.addText(items.map((it,j)=>({text:it,options:{breakLine:j<items.length-1,paraSpaceAfter:10}})),{...R,align:"center",x:x+0.2,y:y+2.05,w:cw-0.4,h:1.9,fontSize:17,color:"4A423C",valign:"top"});});
 s.addText("قَيْظ يشتغل في الأماكن الحارة بس، مو في كل المصنع.",{...R,x:M,y:6.0,w:W-2*M,h:0.55,fontSize:18,bold:true,color:C.accent1});
-s.addNotes("القائمة تقدير من طبيعة كل صناعة، مو إحصائية. الدليل المقاس الوحيد عندي هو دراسة مصنع الحديد في الجبيل.");
+s.addNotes("القائمة تقدير من طبيعة كل صناعة، مو إحصائية. الدليل المقاس الوحيد عندنا هو دراسة مصنع الحديد في الجبيل.");
 
 // 3 gap
 s = pres.addSlide({ masterName: "CONTENT" });
@@ -112,7 +112,7 @@ cols.forEach(([t,bg,fg,items],i)=>{const cw=(W-2*M-0.4)/2,x=W-M-cw-i*(cw+0.4);
   items.forEach((it,j)=>{const yy=2.6+j*1.15;
     s.addShape(pres.shapes.OVAL,{x:x+cw-0.6,y:yy+0.12,w:0.22,h:0.22,fill:{color:"D9480F"},line:{color:"D9480F"}});
     s.addText(it,{...R,x:x+0.35,y:yy,w:cw-1.1,h:1.0,fontSize:18,color:fg,valign:"top"});});});
-s.addText("بحثت عن منتجات وأبحاث تربط الاثنين في المصانع وما لقيت، وهذا ما يثبت إنه ما انسوى.",{...R,x:M,y:6.35,w:W-2*M,h:0.4,fontSize:12,italic:true,color:"6B625B"});
+s.addText("بحثنا عن منتجات وأبحاث تربط الاثنين في المصانع وما لقينا، وهذا ما يثبت إنه ما انسوى.",{...R,x:M,y:6.35,w:W-2*M,h:0.4,fontSize:12,italic:true,color:"6B625B"});
 
 // 4 how
 s = pres.addSlide({ masterName: "CONTENT" });
@@ -172,7 +172,7 @@ cards.forEach(([t,a,b,n],i)=>{const x=W-M-cw4-i*(cw4+0.3),y=1.7;
   s.addText("النموذج",{...R,align:"center",x:x+0.1,y:y+1.95,w:cw4/2-0.1,h:0.4,fontSize:14,color:"6B625B"});
   s.addText(n,{...R,align:"center",x:x+0.15,y:y+2.45,w:cw4-0.3,h:0.75,fontSize:14,color:"4A423C"});});
 s.addText("كل مجموعة 6 صور ما تدرّب عليها النموذج (Roboflow Universe). الخوذ والأشخاص: نموذج ppe-detection-with-gloves. النظارات والكمامات: نموذج cppe5 من Sanjitha (CC BY 4.0). التجربة صغيرة والمقارنة بالعدد، والأخطاء محسوبة حسب تصنيف الصور.",{...R,x:M,y:5.35,w:W-2*M,h:1.0,fontSize:14,color:"4A423C"});
-s.addNotes("جرّبت قبل cppe5 نموذجين ثانيين للكمامة والنظارة وما نجحوا: ما كشفوا ولا نظارة من 4. ممكن تصنيف الصور نفسه ناقص، فبعض الأخطاء ممكن تكون كمامات موجودة فعلًا.");
+s.addNotes("جرّبنا قبل cppe5 نموذجين ثانيين للكمامة والنظارة وما نجحوا: ما كشفوا ولا نظارة من 4. ممكن تصنيف الصور نفسه ناقص، فبعض الأخطاء ممكن تكون كمامات موجودة فعلًا.");
 
 // 7 impact
 s = pres.addSlide({ masterName: "CONTENT" });
@@ -210,7 +210,7 @@ scs.forEach(([t,d],i)=>{const cw=(W-2*M-0.4)/2,x=W-M-cw-(i%2)*(cw+0.4),y=1.6+Mat
   s.addText(t,{...R,x:x+0.3,y:y+0.28,w:cw-1.4,h:0.55,fontSize:21,bold:true,color:C.text1});
   s.addText(d,{...R,x:x+0.3,y:y+0.9,w:cw-0.6,h:0.7,fontSize:15,color:"4A423C"});});
 s.addShape(pres.shapes.ROUNDED_RECTANGLE,{x:M,y:5.6,w:W-2*M,h:0.95,fill:{color:"1F1A17"},line:{color:"1F1A17"},rectRadius:0.12});
-s.addText("خطر خاص بالذكاء الاصطناعي: ممكن أحد يخدع الكاميرا برقعة مطبوعة تخليها تشوف خوذة مو موجودة. اشتغلت قبل على حماية أنظمة الرؤية من هالنوع من الهجمات، وأقدر أطبقه هنا.",{...R,x:M+0.3,y:5.65,w:W-2*M-0.6,h:0.85,fontSize:15,color:"FFFFFF",valign:"middle"});
+s.addText("خطر خاص بالذكاء الاصطناعي: ممكن أحد يخدع الكاميرا برقعة مطبوعة تخليها تشوف خوذة مو موجودة. اشتغلنا قبل على حماية أنظمة الرؤية من هالنوع من الهجمات، ونقدر نطبقه هنا.",{...R,x:M+0.3,y:5.65,w:W-2*M-0.6,h:0.85,fontSize:15,color:"FFFFFF",valign:"middle"});
 s.addNotes("هذي إجراءات مقترحة للتصميم، مو مجرّبة للحين. الشغل السابق المقصود هو مشروع NeuroShield للدفاع ضد الرقع العدائية.");
 
 // 8 next
@@ -226,7 +226,7 @@ nx.forEach(([t,d],i)=>{const y=1.75+i*1.55;
 // 8b judges
 s = pres.addSlide({ masterName: "CONTENT" });
 s.addText("أسئلة متوقعة من الحكام", { placeholder: "title" });
-const qa=[["ليش ما تعاقبون العامل وبس؟","العقوبة ما تحل السبب، والعامل بيرجع يشيلها لو المكان حار."],["وش الجديد؟ كشف الخوذة موجود.","الجديد إننا نربطه بالحرارة عشان نعرف السبب، وهذي الخطوة اللي طلبها بحث الرياض."],["جربتيه في مصنع؟","لا للحين. جربت الكاميرا على صور، والخطوة الجاية تجربة في مصنع واحد."]];
+const qa=[["ليش ما تعاقبون العامل وبس؟","العقوبة ما تحل السبب، والعامل بيرجع يشيلها لو المكان حار."],["وش الجديد؟ كشف الخوذة موجود.","الجديد إننا نربطه بالحرارة عشان نعرف السبب، وهذي الخطوة اللي طلبها بحث الرياض."],["جربتيه في مصنع؟","لا للحين. جربنا الكاميرا على صور، والخطوة الجاية تجربة في مصنع واحد."]];
 qa.forEach(([q,a],i)=>{const y=1.65+i*1.6;
   s.addText(q,{...R,x:M,y,w:W-2*M,h:0.55,fontSize:22,bold:true,color:C.accent1});
   s.addText(a,{...R,x:M,y:y+0.6,w:W-2*M,h:0.7,fontSize:18,color:C.text1});});
