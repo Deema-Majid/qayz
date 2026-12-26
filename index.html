@@ -6,6 +6,14 @@
 <title>قَيْظ: متى يتخلى العامل عن معدات السلامة بسبب الحر؟</title>
 <meta name="description" content="قَيْظ مشروع طلابي يربط كاميرا تكشف لبس معدات السلامة بحساسات حرارة، عشان يعرف المصنع وين وأي ساعة يبرّد بدل ما يعاقب العامل.">
 <meta name="theme-color" content="#1F1A17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قَيْظ: متى يتخلى العامل عن معدات السلامة بسبب الحر؟">
+<meta property="og:description" content="مشروع يربط كاميرا تكشف لبس معدات السلامة بحساسات حرارة، عشان يعرف المصنع وين يبرّد بدل ما يعاقب العامل.">
+<meta property="og:image" content="https://deema-majid.github.io/qayz/og.png">
+<meta property="og:url" content="https://deema-majid.github.io/qayz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1A17'/%3E%3Ccircle cx='20' cy='32' r='7' fill='%232F6F8A'/%3E%3Ccircle cx='44' cy='32' r='11' fill='%23D9480F'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -57,7 +65,7 @@ th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);ver
 th{background:var(--dark);color:#fff;font-weight:700}
 footer{background:var(--dark);color:#CFC4B8;padding:40px 0;font-size:15px}
 footer b{color:#fff}
-@media (max-width:600px){header{padding:48px 0}.demo iframe{height:900px}}
+
 
 /* motion */
 #bar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(270deg,#2F6F8A,#E9C46A,#F08C3A,#D9480F);z-index:9;transition:width .1s linear}
@@ -80,6 +88,31 @@ header .q{animation-delay:.15s}header p{animation-delay:.3s}header .btns{animati
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.25)}
 nav a.on{color:#fff;text-decoration:underline;text-decoration-color:var(--heat);text-underline-offset:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}header h1,header .q,header p,header .btns,.reveal{opacity:1;transform:none}}
+
+/* mobile */
+nav .wrap{scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}
+nav a{padding:6px 2px}
+.demo-cta{display:none}
+@media (max-width:760px){
+ body{font-size:16px;line-height:1.75}
+ section{padding:44px 0}
+ header{padding:44px 0 40px}
+ header p{font-size:16px}
+ .btns .btn{flex:1 1 100%;justify-content:center}
+ .num{font-size:52px}
+ .cmp b{font-size:40px}
+ .card{padding:18px}
+ .demo{display:none}
+ .demo-cta{display:block;background:var(--dark);color:#fff;border-radius:16px;padding:24px;text-align:center}
+ .demo-cta .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 auto 18px;max-width:320px}
+ .demo-cta .mini span{aspect-ratio:1.4;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:15px}
+ .demo-cta p{color:#E8DFD6;margin:0 0 16px;font-size:15px}
+ .demo-cta .btn{width:100%;justify-content:center}
+ table{font-size:15px}
+ th,td{padding:10px}
+ nav .wrap{gap:14px;padding-block:10px}
+ nav a{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -153,6 +186,11 @@ nav a.on{color:#fff;text-decoration:underline;text-decoration-color:var(--heat);
 <section id="demo" class="alt"><div class="wrap">
 <h2>المحاكي</h2>
 <p class="lead">مصنع تجريبي في الرياض. غيّري الشهر والساعة، وشوفي وين يبدأ العمال يشيلون معداتهم، وجربي «لو بردنا هالمنطقة وش يصير».</p>
+<div class="demo-cta">
+<div class="mini" aria-hidden="true"><span style="background:#8F1D0B">36٪</span><span style="background:#D9480F">53٪</span><span style="background:#F08C3A">60٪</span><span style="background:#E9C46A;color:#1F1A17">67٪</span><span style="background:#2F6F8A">97٪</span><span style="background:#2F6F8A">97٪</span></div>
+<p>المحاكي أوضح بصفحة كاملة على الجوال.</p>
+<a class="btn p" href="demo/">افتحي المحاكي</a>
+</div>
 <div class="demo"><iframe src="demo/" title="محاكي قَيْظ" loading="lazy"></iframe></div>
 <p class="note">كل أرقام المحاكي محاكاة لتوضيح الطريقة، مو قياسات. <a href="demo/">افتحي المحاكي بصفحة كاملة</a></p>
 </div></section>
