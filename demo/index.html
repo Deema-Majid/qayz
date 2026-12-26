@@ -183,7 +183,7 @@ function drawPlan(){
   return `<g class="zone${z.id===sel?' sel':''}" data-id="${z.id}" tabindex="0" role="button" aria-label="${z.n}">
   <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12" fill="${color(w)}"/>
   <text x="${z.x+z.w-12}" y="${z.y+26}" text-anchor="start" direction="rtl" font-size="15" font-weight="700" fill="${tc}">${z.n}</text>
-  <text x="${z.x+z.w/2}" y="${z.y+z.h/2+14}" text-anchor="middle" font-size="${z.h>80?34:24}" font-weight="700" fill="${tc}">${pct(a)}</text>
+  <text x="${z.x+z.w/2}" y="${z.h>80?z.y+z.h/2+14:z.y+z.h-10}" text-anchor="middle" font-size="${z.h>80?34:22}" font-weight="700" fill="${tc}">${pct(a)}</text>
   <text x="${z.x+12}" y="${z.y+z.h-12}" text-anchor="end" direction="rtl" font-size="13" fill="${tc}">${w.toFixed(1)}°</text></g>`}).join('');
  svg.querySelectorAll('.zone').forEach(g=>{const f=()=>{sel=g.dataset.id;render()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
 }
@@ -213,7 +213,7 @@ function drawScatter(){
  `<line x1="${bx}" x2="${bx}" y1="${p.t}" y2="${H-p.b}" stroke="var(--heat)" stroke-width="2"/>
  <text x="${bx-6}" y="${p.t+14}" text-anchor="start" direction="rtl" font-size="13" font-weight="700" fill="var(--heat)">نقطة الانكسار ${BP.toFixed(1)}°</text>
  <text x="${(W)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">الإجهاد الحراري (درجة مئوية تقريبية)</text>`;
- $('scSub').textContent=`كل نقطة منطقة في ساعة من ${MONTHS[month].n}. الخط المتقطع حد 80٪، والخط الأحمر الدرجة اللي يبدأ عندها الانكسار.`;
+ $('scSub').textContent=`كل نقطة منطقة في ساعة من ${MONTHS[month].n}، مع تذبذب عشوائي يشبه القياس الحقيقي. الخط المتقطع حد 80٪، والخط الأحمر الدرجة اللي يبدأ عندها الانكسار.`;
 }
 function drawWhatIf(){
  const z=ZONES.find(z=>z.id===$('wZone').value),c=+$('wCool').value;
