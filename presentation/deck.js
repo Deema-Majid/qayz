@@ -77,15 +77,15 @@ s.addNotes("الدراسة نشرت في 2020 وقاست متوسط WBGT 32.46 �
 // 2c who
 s = pres.addSlide({ masterName: "CONTENT" });
 s.addText("لمين قَيْظ؟", { placeholder: "title" });
-const who=[["مصانع حارة","D9480F",["المصافي والبتروكيماويات","الحديد والصهر","الإسمنت","البلاستيك","الزجاج"]],
+const who=[["مصانع حارة","D9480F",["مصافي النفط والبتروكيماويات","الحديد والصهر","الإسمنت","البلاستيك","الزجاج"]],
  ["أماكن حارة حتى في المصنع المكيف","F08C3A",["رصيف التحميل","جنب الأفران","الساحات المكشوفة","المستودعات"]],
  ["ما يحتاجه","2F6F8A",["المكاتب","غرف التحكم","خطوط الأغذية والأدوية المكيفة"]]];
 who.forEach(([t,c,items],i)=>{const cw=(W-2*M-0.8)/3,x=W-M-cw-i*(cw+0.4),y=1.6;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE,{x,y,w:cw,h:4.35,fill:{color:"F3EEE8"},line:{color:"F3EEE8"},rectRadius:0.12});
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE,{x,y,w:cw,h:4.45,fill:{color:"F3EEE8"},line:{color:"F3EEE8"},rectRadius:0.12});
   s.addShape(pres.shapes.OVAL,{x:x+cw/2-0.35,y:y+0.3,w:0.7,h:0.7,fill:{color:c},line:{color:c}});
   s.addText(t,{...R,align:"center",x:x+0.2,y:y+1.1,w:cw-0.4,h:0.9,fontSize:20,bold:true,color:C.text1,valign:"middle"});
-  s.addText(items.map((it,j)=>({text:it,options:{breakLine:j<items.length-1,paraSpaceAfter:10}})),{...R,align:"center",x:x+0.2,y:y+2.05,w:cw-0.4,h:2.0,fontSize:19,color:"1F1A17",valign:"top"});});
-s.addText("قَيْظ يشتغل في الأماكن الحارة بس، مو في كل المصنع.",{...R,x:M,y:6.15,w:W-2*M,h:0.55,fontSize:18,bold:true,color:C.accent1});
+  s.addText(items.map((it,j)=>({text:it,options:{breakLine:j<items.length-1,paraSpaceAfter:10}})),{...R,align:"center",x:x+0.2,y:y+2.05,w:cw-0.4,h:2.2,fontSize:17,color:"1F1A17",valign:"top"});});
+s.addText("قَيْظ يشتغل في الأماكن الحارة بس، مو في كل المصنع.",{...R,x:M,y:6.2,w:W-2*M,h:0.55,fontSize:18,bold:true,color:C.accent1});
 s.addNotes("القائمة تقدير من طبيعة كل صناعة، مو إحصائية. المصافي ومصانع البتروكيماويات فيها أفران ومناطق مكشوفة وعمالها يلبسون معدات ثقيلة. الدليل المقاس الوحيد عندنا هو دراسة مصنع الحديد في الجبيل.");
 
 // 3 gap
