@@ -248,9 +248,9 @@ src.forEach(([t,u],i)=>{const y=1.5+i*0.85;
 
 // 9 close
 s = pres.addSlide({ masterName: "DARK" });
-s.addText("قَيْظ", { placeholder: "title" });
-s.addText("نبرّد المكان، بدل ما نعاقب العامل.", { placeholder: "body" });
-s.addText("ديما ماجد المعارك · هاكاثون صناعيو المستقبل 2026",{...R,x:M,y:6.3,w:W-2*M,h:0.5,fontSize:18,color:"B8ADA3"});
-s.addImage({path:"../logo/qayz-mark-light.png",x:W-M-1.85,y:0.45,w:2.0,h:2.0,altText:"شعار قَيْظ: خوذة سلامة فيها ترمومتر"});
+s.addImage({path:"../logo/qayz-mark-light-crop.png",x:(W-3.0)/2,y:1.2,w:3.0,h:3.0*255/432,altText:"شعار قَيْظ: خوذة سلامة فيها ترمومتر"});
+s.addText("قَيْظ", { ...CT, x: M-0.06, y: 3.05, w: W-2*M, h: 1.75, fontSize: 110, bold: true, color: "D9480F" });
+s.addText("نبرّد المكان، بدل ما نعاقب العامل.", { ...CT, x: M, y: 5.25, w: W-2*M, h: 0.75, fontSize: 32, bold: true, color: "F08C3A" });
+s.addText("ديما ماجد المعارك · هاكاثون صناعيو المستقبل 2026", { ...CT, x: M, y: 6.8, w: W-2*M, h: 0.45, fontSize: 16, color: "B8ADA3" });
 
 (async()=>{await pres.writeFile({fileName:"qayz.pptx"});await applyTheme("qayz.pptx",THEME);console.log("ok")})();
